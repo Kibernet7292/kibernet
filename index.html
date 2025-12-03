@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Кибернет — Магазин компьютерной техники</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  </head>
+  <body>
+    <!-- Preloader: place the attached PNG as assets/loader.png -->
+    <div id="preloader" class="preloader" role="status" aria-label="Загрузка сайта">
+      <div class="preloader-inner">
+        <img id="preloaderImg" src="assets/loader.png" alt="Загрузка" />
+        <div class="preloader-text">Loading...</div>
+      </div>
+      <span class="sr-only">Загрузка...</span>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">
+          <a href="/" aria-label="Кибернет — на главную">
+            <img src="logo.png" alt="Кибернет" width="180" height="48"/>
+          </a>
+        </div>
+
+        <nav class="main-nav">
+          <a href="#catalog">Каталог</a>
+          <a href="#offers">Акции</a>
+          <a href="#delivery">Доставка</a>
+          <a href="#about">О нас</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <div class="header-icons">
+          <button id="searchBtn" class="icon-btn" aria-label="Поиск">
+            🔍
+          </button>
+          <button id="cartBtn" class="icon-btn" aria-label="Корзина">
+            🛒 <span id="cartCount" class="cart-count">0</span>
+          </button>
+          <button id="themeToggle" class="icon-btn" aria-label="Переключить тему" title="Тема">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <h1 class="hero-title">Кибернет — Магазин компьютерной техники</h1>
+            <p class="hero-sub">Современные решения для игр, работы и творчества. Сборка, гарантия, поддержка 24/7.</p>
+            <div class="hero-ctas">
+              <a href="#catalog" class="btn btn-primary">Перейти в каталог</a>
+              <a href="#about" class="btn btn-ghost">О магазине</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="neon-card">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6a76b3b8f7b8e2b4b2b1e2" alt="pc"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured" class="section featured">
+        <div class="container">
+          <h2 class="section-title">Избранное</h2>
+          <div class="featured-grid">
+            <article class="featured-card">
+              <img src="https://images.unsplash.com/photo-1602524810600-8f0a8b0f7b2d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a1f" alt="Featured 1"/>
+              <h3>Топовая сборка Nexus X1</h3>
+              <p>Сбалансированная конфигурация для игр на 1440p и рендера.</p>
+              <div class="price">159 990 ₽</div>
+            </article>
+            <article class="featured-card">
+              <img src="https://images.unsplash.com/photo-1587202372775-3a6d0f0e0e9d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4b2f" alt="Featured 2"/>
+              <h3>Монитор UltraView 27"</h3>
+              <p>165Hz, IPS, невероятная цветопередача.</p>
+              <div class="price">34 990 ₽</div>
+            </article>
+            <article class="featured-card">
+              <img src="https://images.unsplash.com/photo-1527430253228-e93688616381?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=ef3b" alt="Featured 3"/>
+              <h3>Игровой ноутбук Raptor G15</h3>
+              <p>Мобильная мощь для игр и работы.</p>
+              <div class="price">139 990 ₽</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="brands" class="section brands">
+        <div class="container">
+          <h2 class="section-title">Бренды</h2>
+          <div class="brands-grid">
+            <img src="logos/intel.png" alt="Intel"/>
+            <img src="logos/amd.png" alt="AMD"/>
+            <img src="logos/nvidia.svg" alt="NVIDIA"/>
+            <img src="logos/hyperx.png" alt="Corsair"/>
+            <img src="logos/logitech.svg" alt="Logitech"/>
+          </div>
+        </div>
+      </section>
+
+      <section id="blog" class="section blog">
+        <div class="container">
+          <h2 class="section-title">Блог и обзоры</h2>
+          <div class="blog-grid">
+            <article class="post-card">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="post1"/>
+              <h3>Как собрать игровой ПК в 2025</h3>
+              <p>Полное руководство по выбору компонентов и сборке шаг за шагом.</p>
+            </article>
+            <article class="post-card">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="post2"/>
+              <h3>Тестирование видеокарт: что лучше для вас</h3>
+              <p>Сравнение производительности и энергопотребления.</p>
+            </article>
+            <article class="post-card">
+              <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="post3"/>
+              <h3>Лучшие периферии 2025</h3>
+              <p>Клавиатуры, мыши и гарнитуры, которые стоит рассмотреть.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+          <section id="offers" class="section offers">
+            <div class="container">
+              <h2 class="section-title">Акции</h2>
+              <div class="offers-grid">
+                <article class="offer-card">
+                  <h3>Скидка 10% на первые сборки</h3>
+                  <p>Промокод: FIRST10 — действует на сборку ПК и комплектующие.</p>
+                </article>
+                <article class="offer-card">
+                  <h3>Бесплатная доставка</h3>
+                  <p>При заказе от 30 000 ₽ — доставка по России бесплатно.</p>
+                </article>
+                <article class="offer-card">
+                  <h3>Trade-in</h3>
+                  <p>Обмен старого железа со скидкой на новую модель.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+
+      <section id="catalog" class="section catalog">
+        <div class="container">
+          <h2 class="section-title">Каталог</h2>
+          <div class="categories">
+            <button class="cat-btn active" data-cat="all">Все</button>
+            <button class="cat-btn" data-cat="pc">ПК</button>
+            <button class="cat-btn" data-cat="parts">Комплектующие</button>
+            <button class="cat-btn" data-cat="peripherals">Периферия</button>
+            <button class="cat-btn" data-cat="laptops">Ноутбуки</button>
+            <button class="cat-btn" data-cat="accessories">Аксессуары</button>
+          </div>
+
+          <div id="products" class="products-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="features" class="section features">
+        <div class="container">
+          <h2 class="section-title">Наши преимущества</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">🚚</div>
+              <h3>Быстрая доставка</h3>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🛡️</div>
+              <h3>Гарантия</h3>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💬</div>
+              <h3>Поддержка 24/7</h3>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🧩</div>
+              <h3>Сборка ПК</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="delivery" class="section delivery">
+        <div class="container">
+          <h2 class="section-title">Доставка</h2>
+          <div class="delivery-inner">
+            <div class="delivery-text">
+              <p>Мы работаем по всей России: стандартная доставка 3–7 дней, экспресс — 1–2 дня в крупные города.</p>
+              <ul>
+                <li>Отслеживание посылки в личном кабинете</li>
+                <li>Проверка и тестирование на месте сборки</li>
+                <li>Пакеты дополнительной защиты при транспортировке</li>
+              </ul>
+            </div>
+            <div class="delivery-visual">
+              <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=0a3c8df2b1e7" alt="delivery"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section faq">
+        <div class="container">
+          <h2 class="section-title">Часто задаваемые вопросы</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-q">Как оформить заказ и сборку?</button>
+              <div class="faq-a">Выберите комплектующие или ПК, отметьте опцию "Сборка" и оформите через корзину. Наши инженеры соберут и протестируют систему.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q">Какая гарантия на сборку?</button>
+              <div class="faq-a">Мы даём 12 месяцев на сборку и комплектующие (если не указано иное).</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q">Можно ли оплатить при получении?</button>
+              <div class="faq-a">Да, доступна оплата картой курьеру и онлайн-оплата картой на сайте.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="newsletter" class="section newsletter">
+        <div class="container">
+          <h2 class="section-title">Подписка на новости</h2>
+          <p>Получайте горячие предложения и полезные обзоры прямо на почту.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="Ваш e-mail" required />
+            <button type="submit" class="btn btn-primary">Подписаться</button>
+          </form>
+          <div id="newsletterMsg" class="hidden"></div>
+        </div>
+      </section>
+
+
+      <section id="about" class="section about">
+        <div class="container about-inner">
+          <div class="about-text">
+            <h2 class="section-title">О нас</h2>
+            <p>«Кибернет» — магазин с акцентом на качество и поддержку. Мы помогаем выбрать и собрать идеальную систему: от корпусов и кулеров до мощных игровых ПК и ноутбуков.</p>
+            <p>Наши инженеры готовы собрать и протестировать систему, а службы доставки обеспечат быструю поставку по вашему региону.</p>
+          </div>
+          <div class="about-visual">
+            <div class="glass-card">
+              <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6a9b6f6a1f7a" alt="team"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews" class="section reviews">
+        <div class="container">
+          <h2 class="section-title">Отзывы клиентов</h2>
+          <div class="reviews-slider">
+            <button class="slide-btn" id="prev">‹</button>
+            <div class="slides" id="slides"></div>
+            <button class="slide-btn" id="next">›</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contacts" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Кибернет</h3>
+          <p>г. Москва, ул. Технологий 42</p>
+          <p>support@cybernet.example</p>
+        </div>
+        <div>
+          <h4>Соцсети</h4>
+          <p>Telegram · VK · Instagram</p>
+        </div>
+        <div>
+          <h4>Рабочее время</h4>
+          <p>9:00 — 21:00, 7 дней в неделю</p>
+        </div>
+      </div>
+      <div class="copyright">© 2025 Кибернет — Все права защищены</div>
+    </footer>
+
+    <!-- Product modal -->
+    <div id="productModal" class="product-modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div class="modal-body">
+          <img id="modalImg" src="" alt="product" />
+          <div class="modal-meta">
+            <h3 id="modalTitle"></h3>
+            <div id="modalPrice" class="product-price"></div>
+            <p id="modalDesc">Полное описание продукта и ключевые характеристики.</p>
+            <button id="modalAdd" class="to-cart">В корзину</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="data/products.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
